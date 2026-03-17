@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>校园论坛 - 首页</title>
+</head>
+<body>
+<h1>欢迎来到校园论坛</h1>
+
+<!-- 判断是否登录，显示不同内容 -->
+<div th:if="${session.loginUser != null}">
+    <p>当前用户：<span th:text="${session.loginUser.username}"></span></p>
+    <a href="/logout">登出</a>
+</div>
+<div th:unless="${session.loginUser != null}">
+    <p>您还未登录，请 <a href="/login">登录</a> 或 <a href="/register">注册</a></p>
+</div>
+
+<hr>
+<p>这里是论坛内容区域……</p>
+</body>
+</html>

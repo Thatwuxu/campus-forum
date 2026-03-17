@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>用户详情</title>
+</head>
+<body>
+<h1>用户信息</h1>
+<div th:if="${user == null}">
+    <p>用户不存在</p>
+</div>
+<div th:unless="${user == null}">
+    <p>ID：<span th:text="${user.id}">1</span></p>
+    <p>用户名：<span th:text="${user.username}">张三</span></p>
+    <p>邮箱：<span th:text="${user.email}">test@test.com</span></p>
+    <p>学号：<span th:text="${user.studentId}">20240001</span></p>
+    <p>角色：<span th:text="${user.role == 1 ? '普通用户' : '管理员'}">普通用户</span></p>
+    <p>头像：<img th:src="${user.avatar}" alt="头像" width="100"/></p>
+    <p>创建时间：<span th:text="${#dates.format(user.createTime, 'yyyy-MM-dd HH:mm:ss')}">2025-01-01 12:00:00</span></p>
+</div>
+<a href="/">返回首页</a>
+</body>
+</html>
